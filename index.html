@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sıkıştırma Algoritmaları Görselleştirme Arayüzü</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="sayfa-kapsayici">
+        <!-- Sayfanın giriş bölümü: ders bağlamı ve başlık -->
+        <header class="ust-alan">
+            <div class="hero-icerik">
+                <p class="etiket">ALGORİTMALAR DERSİ</p>
+                <h1>
+                    <span>Sıkıştırma Algoritmaları</span>
+                    <span class="baslik-alt-satir">Görselleştirme Arayüzü</span>
+                </h1>
+                <p class="aciklama">
+                    Metin sıkıştırma tekniklerini karşılaştırın, çıktılarını inceleyin ve algoritmaların
+                    çalışma mantığını görsel adımlarla takip edin.
+                </p>
+            </div>
+        </header>
+
+        <!-- Ana uygulama alanı: sol bilgi, orta çalışma, sağ sonuç panelleri -->
+        <main class="ana-yerlesim">
+            <aside class="yan-panel">
+                <h2>Algoritma Seçimi</h2>
+                <div class="algoritma-listesi" id="algoritmaListesi">
+                    <button class="algoritma-secenegi aktif" type="button" data-algoritma="huffman">Huffman Coding</button>
+                    <button class="algoritma-secenegi" type="button" data-algoritma="lzw">LZW</button>
+                </div>
+
+                <section class="bilgi-karti">
+                    <h3 id="teoriBaslik">Huffman Coding</h3>
+                    <p id="teoriMetni"></p>
+                </section>
+
+                <section class="bilgi-karti">
+                    <h3>Avantajlar</h3>
+                    <ul id="avantajListesi"></ul>
+                </section>
+
+                <section class="bilgi-karti">
+                    <h3>Dezavantajlar</h3>
+                    <ul id="dezavantajListesi"></ul>
+                </section>
+            </aside>
+
+            <section class="icerik-alani">
+                <!-- Kullanıcının metin girdiği ve işlemleri başlattığı kart -->
+                <div class="giris-karti">
+                    <div class="kart-baslik-satiri">
+                        <div>
+                            <h2>Metin Girişi</h2>
+                            <p>Sıkıştırılacak metni yazın veya örnek veriyi yükleyin.</p>
+                        </div>
+                        <div class="islem-dugmeleri">
+                            <button id="ornekButonu" class="ikincil-buton" type="button">Örnek Veri</button>
+                            <button id="temizleButonu" class="ikincil-buton" type="button">Temizle</button>
+                        </div>
+                    </div>
+
+                    <textarea id="metinKutusu" rows="7" placeholder="Örnek: algoritma algoritma algoritma sıkıştırma..."></textarea>
+                    <div id="uyariAlani" class="uyari-alani" aria-live="polite"></div>
+
+                    <div class="ana-dugme-satiri">
+                        <button id="sikistirButonu" class="birincil-buton" type="button">Sıkıştır</button>
+                        <button id="adimButonu" class="ikincil-buton" type="button">Adım Adım Göster</button>
+                    </div>
+                </div>
+
+                <!-- Sıkıştırma ölçümlerini hızlı okunur kartlarda gösteriyoruz -->
+                <section class="sonuc-izgara" aria-label="Sıkıştırma sonuçları">
+                    <article class="sonuc-karti">
+                        <span>Orijinal Uzunluk</span>
+                        <strong id="orijinalUzunluk">0</strong>
+                        <small>yaklaşık bit</small>
+                    </article>
+                    <article class="sonuc-karti">
+                        <span>Çıktı Uzunluğu</span>
+                        <strong id="sikismisUzunluk">0</strong>
+                        <small>bit</small>
+                    </article>
+                    <article class="sonuc-karti">
+                        <span>Sıkıştırma Oranı</span>
+                        <strong id="sikistirmaOrani">%0</strong>
+                        <small>yaklaşık değer</small>
+                    </article>
+                    <article class="sonuc-karti">
+                        <span>Ortalama Kod</span>
+                        <strong id="ortalamaKodUzunlugu">0</strong>
+                        <small>bit / karakter</small>
+                    </article>
+                </section>
+
+                <!-- Algoritmaya göre değişen görsel anlatım alanı -->
+                <section class="gorsel-karti">
+                    <div class="kart-baslik-satiri">
+                        <div>
+                            <h2>Görselleştirme</h2>
+                            <p id="gorselAciklama">Seçilen algoritmanın iç işleyişi bu alanda gösterilir.</p>
+                        </div>
+                    </div>
+                    <div id="gorselAlan" class="gorsel-alan bos-durum">
+                        Sıkıştırma işlemi bekleniyor.
+                    </div>
+                </section>
+
+                <!-- Adım adım çalışma mantığı burada kartlara ayrılıyor -->
+                <section class="adim-karti">
+                    <div class="kart-baslik-satiri">
+                        <div>
+                            <h2>Adım Adım İşleyiş</h2>
+                            <p>Algoritmanın metni nasıl yorumladığını aşamalı olarak inceleyin.</p>
+                        </div>
+                    </div>
+                    <div id="adimAlani" class="adim-alani bos-durum">
+                        Adımları görmek için “Adım Adım Göster” butonuna basın.
+                    </div>
+                </section>
+            </section>
+
+            <aside class="sag-panel">
+                <section class="sag-kart">
+                    <h2>Frekans Tablosu</h2>
+                    <div id="frekansPaneli" class="tablo-panel bos-durum">İşlem bekleniyor.</div>
+                </section>
+
+                <section class="sag-kart">
+                    <h2>Huffman Kodları</h2>
+                    <div id="kodPaneli" class="tablo-panel bos-durum">İşlem bekleniyor.</div>
+                </section>
+
+                <!-- Algoritmanın ürettiği ham çıktı -->
+                <section class="sag-kart">
+                    <h2>Sıkıştırılmış Çıktı</h2>
+                    <p id="ciktiAciklama">Algoritmayı çalıştırınca çıktı burada görünür.</p>
+                    <pre id="ciktiAlani">Henüz işlem yapılmadı.</pre>
+                </section>
+            </aside>
+        </main>
+
+        <!-- Ders sunumu için hızlı karşılaştırma tablosu -->
+        <section class="karsilastirma-bolumu">
+            <h2>Algoritma Karşılaştırma Tablosu</h2>
+            <div class="tablo-kapsayici">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Algoritma</th>
+                            <th>Temel Mantık</th>
+                            <th>Kullanım Alanı</th>
+                            <th>Hız / Karmaşıklık</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Huffman Coding</td>
+                            <td>Sık geçen karakterlere daha kısa bit kodu verir.</td>
+                            <td>Metin, arşivleme, kayıpsız sıkıştırma.</td>
+                            <td>Genelde O(n log n)</td>
+                        </tr>
+                        <tr>
+                            <td>LZW</td>
+                            <td>Yeni karakter dizilerini dinamik sözlüğe ekler.</td>
+                            <td>GIF, TIFF ve sözlük tabanlı sıkıştırma.</td>
+                            <td>Pratikte hızlı, yaklaşık O(n)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
