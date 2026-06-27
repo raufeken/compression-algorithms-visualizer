@@ -10,6 +10,14 @@ This project visualizes how Huffman Coding and LZW compression algorithms work s
 
 The project was developed as part of an Algorithms course.
 
+## Screenshots
+
+### Home Page
+![Home Page](assets/screenshots/homepage.png)
+
+### Compression Screen
+![Compression Screen](assets/screenshots/compression-screen.png)
+
 ## Algorithms Included
 
 - Huffman Coding
